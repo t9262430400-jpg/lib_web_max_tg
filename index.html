@@ -753,15 +753,17 @@
           reader.readAsDataURL(selectedReceiptFile);
         });
 
-        const res = await apiCall({
-          action: 'uploadReceipt',
-          receipt: {
-            orderId: currentOrderId,
-            fileName: selectedReceiptFile.name,
-            mimeType: selectedReceiptFile.type,
-            fileBase64: base64
-          }
-        });
+       const res = await apiCall({
+         action: 'uploadReceipt',
+         receipt: {
+           orderId: currentOrderId,
+           phone: document.getElementById('custPhone').value.trim(),
+           fileName: selectedReceiptFile.name,
+           mimeType: selectedReceiptFile.type,
+           fileBase64: base64
+        }
+      });
+
 
         if (res && res.success) {
           showToast('✅ Чек успешно отправлен! Спасибо за заказ.');
