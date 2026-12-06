@@ -491,7 +491,10 @@
     function getCategoryEmoji(cat) {
       if (!cat) return '🍯';
       const c = cat.toLowerCase();
-      if (c.includes('подар')) return '🎁';
+      if (c.includes('подар'|| c.includes('набор')) return '🎁';
+      if (c.includes('настойк'|| )) return '🍾';
+      if (c.includes('свеч')) return '🕯';
+      if (c.includes('холст')) return '🟧';
       if (c.includes('пчело') || c.includes('перг') || c.includes('пропол')) return '🐝';
       return '🍯';
     }
