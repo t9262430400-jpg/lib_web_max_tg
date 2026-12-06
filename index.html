@@ -407,15 +407,17 @@
     }
 
     // === API-ЗАПРОСЫ ===
-    async function apiCall(action, payload = {}) {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        mode: 'cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, ...payload })
-      });
-      return response.json();
-    }
+async function apiCall(payload) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
 
     // === ЗАГРУЗКА ДАННЫХ ===
     async function loadData() {
