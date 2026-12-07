@@ -974,23 +974,7 @@
     let selectedReceiptFile = null;
     let bannerIndex = 0;
     let bannerTimer = null;
-// Скрытие заголовка "Зарайские пчеловоды" при пролистывании каталога
-const mainHeader = document.querySelector('header');
-let scrollTicking = false;
 
-window.addEventListener('scroll', () => {
-  if (!scrollTicking) {
-    window.requestAnimationFrame(() => {
-      if (window.scrollY > 50) {
-        mainHeader.classList.add('compact');
-      } else {
-        mainHeader.classList.remove('compact');
-      }
-      scrollTicking = false;
-    });
-    scrollTicking = true;
-  }
-}, { passive: true });
 
     // Инициализация Telegram WebApp (если открыто внутри Telegram)
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1437,6 +1421,23 @@ window.addEventListener('scroll', () => {
     }
 
     loadData();
+    // Скрытие заголовка "Зарайские пчеловоды" при пролистывании каталога
+const mainHeader = document.querySelector('header');
+let scrollTicking = false;
+
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(() => {
+      if (window.scrollY > 50) {
+        mainHeader.classList.add('compact');
+      } else {
+        mainHeader.classList.remove('compact');
+      }
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}, { passive: true });
   </script>
 </body>
 
